@@ -7,7 +7,8 @@
 cd src && python3 build.py   # vector,engine,presets,presets_gen,presets_gen_ok,export,tools,app.js 를 shell.html의 /*ENGINE*/ 에 합쳐 index.html 생성
 ```
 결과물 index.html 한 파일이 최종 배포물(빌드 시 저장소 루트에도 복사됨 — GitHub Pages 용)(외부 의존: Google Fonts 링크뿐).
-배포는 claude.ai 아티팩트(slug 28ba0d18-7ebc-48a9-91d9-1134fcb7d394)였음. 새 환경에서는 index.html을 정적 호스팅하면 됨.
+배포: GitHub Pages — https://tmdrud05.github.io/chromor/ (main 브랜치 루트 index.html). 예전 claude.ai 아티팩트는 삭제됨.
+**작업 방식(사용자 지시)**: 수정 후 빌드(`cd src && python3 build.py`)하고, 루트 index.html 까지 포함해 바로 main 에 반영해 웹을 최신화한다. 별도 확인 PR 없이 진행.
 
 ## 테스트 (tests/, playwright chromium + swiftshader)
 h.py(open_page 하네스), ui2.py(UI 회귀), sweep.py(전 프리셋 렌더/컨트롤), resp.py(반응형), qa.py(프리셋 후보 QA 렌더).
