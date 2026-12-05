@@ -826,7 +826,7 @@ async function saveFile(name,blob){
 const saveError=e=>e.shown?'Saving is blocked in this app. Press and hold the image, or open the page in a browser.':e.code==='declined'?'Save cancelled.':e.code==='cancel'?'Export stopped.'
  :e.code==='host_unavailable'?'Saving is not available in this app. Open the page in a browser or on a computer.'
  :e.code==='too_large'?'File too large. Lower it to 4096px.'
- :e.code==='nodl'?'Saving is not available on this screen. Open the page on claude.ai.'
+ :e.code==='nodl'?'Saving is not available here. Open the page in Chrome or Safari.'
  :e.message==='size'?'This device does not have enough memory for this size. Try one step lower.':'Could not save. Please try again in a moment.';
 async function saveSvg(){
  const {d,bbox:[x,y,w,h]}=source.vec,r=v=>Math.round(v*100)/100;
