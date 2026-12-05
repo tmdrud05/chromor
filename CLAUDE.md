@@ -4,7 +4,7 @@
 
 ## 빌드
 ```
-cd src && python3 build.py   # vector,engine,presets,presets_gen,presets_gen_ok,export,tools,app.js 를 shell.html의 /*ENGINE*/ 에 합쳐 index.html 생성
+cd src && python3 build.py   # vector,engine,presets,presets_gen,presets_gen_names,presets_gen_ok,export,tools,app.js 를 shell.html의 /*ENGINE*/ 에 합쳐 index.html 생성
 ```
 결과물 index.html 한 파일이 최종 배포물(빌드 시 저장소 루트에도 복사됨 — GitHub Pages 용)(외부 의존: Google Fonts 링크뿐).
 배포: GitHub Pages — https://tmdrud05.github.io/chromor/ (main 브랜치 루트 index.html). 예전 claude.ai 아티팩트는 삭제됨.
@@ -14,6 +14,9 @@ cd src && python3 build.py   # vector,engine,presets,presets_gen,presets_gen_ok,
 h.py(open_page 하네스), ui2.py(UI 회귀), sweep.py(전 프리셋 렌더/컨트롤), resp.py(반응형), qa.py(프리셋 후보 QA 렌더).
 h.py 는 저장소 기준 상대경로(src/index.html)로 페이지를 엶. 설치된 Playwright 와 브라우저 빌드가 안 맞으면 `CHROMIUM_PATH=/opt/pw-browsers/chromium-*/chrome-linux64/chrome` 처럼 크롬 실행파일 경로를 환경변수로 지정.
 필요 패키지: `pip install playwright pillow`. ui2.py 는 tests/jpg.jpg(래스터 샘플)가 필요한데 핸드오프에 포함되지 않았고, `PRESETS.length==103` 기대값은 현재 수치와 다를 수 있음.
+
+## 색 이름 점검
+tests/colorname.py 가 생성 프리셋의 색 단어(Ruby, Cobalt…)를 실제 렌더 색과 비교(약 5분). 어긋난 198개는 presets_gen_names.js(GEN_RENAME: 후보번호→색 단어)로 교정, 여러 색이 섞인 75개는 'Prismatic'. 생성기/프리셋을 바꾸면 colorname.py 로 다시 측정해 이 표를 갱신.
 
 ## 구조 핵심
 - presets.js: 손수 만든 프리셋 `[name,cat,{params}]`, `cols()` 헬퍼, DEF 기본값, TUNE/TUNE2, DROP, RECAT, CATEGORIES.
@@ -34,4 +37,4 @@ h.py 는 저장소 기준 상대경로(src/index.html)로 페이지를 엶. 설�
 
 ## 현재 상태 / 남은 일
 - 프리셋 1,339개(수작업 59 + 생성 1,280), 13개 카테고리 + Custom.
-- 미완: 실기기 확인(핀치줌, 인스타 길게눌러 저장), 웹 배포/앱 패키징, 색 이름 정확도 추가 점검.
+- 미완: 실기기 확인(핀치줌, 인스타 길게눌러 저장), 앱 패키징(PWA 검토). 수작업 59개의 이름은 색 점검 대상이 아님.

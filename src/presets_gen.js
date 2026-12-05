@@ -104,14 +104,14 @@ function genOne(i){
  v.edge=0;v.inline=0;
  if(!emb){v.bgType=DEF.bgType;v.bg1=DEF.bg1;v.bg2=DEF.bg2;v.bgAngle=DEF.bgAngle;}
  const finish=pick(FINISH[cat]),texW=v.texType>0&&cat==='Texture'?TEX_WORDS[v.texType]+' ':'';
- return {base:`${texW}${pal.name} ${finish}`,cat,v};
+ return {base:`${texW}${pal.name} ${finish}`,color:pal.name,cat,v};
 }
 const GEN_PARENTS=PRESETS.slice();
 /* 이름 중복은 후보 번호 순서대로 II, III… 으로 구분 */
 function genBuild(list){
  const seen=new Map(PRESETS.map(p=>[p.name,1])),out=[];
  for(const i of list){
-  const g=genOne(i),n=(seen.get(g.base)||0)+1;seen.set(g.base,n);
+  const g=genOne(i);if(typeof GEN_RENAME!=='undefined'&&GEN_RENAME[i])g.base=g.base.replace(g.color,GEN_RENAME[i]);const n=(seen.get(g.base)||0)+1;seen.set(g.base,n);
   out.push({name:n>1?`${g.base} ${['','','II','III','IV','V','VI','VII','VIII','IX','X'][n]||n}`:g.base,cat:g.cat,v:{...DEF,...g.v}});
  }
  return out;
