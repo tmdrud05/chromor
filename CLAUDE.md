@@ -15,6 +15,9 @@ h.py(open_page 하네스), ui2.py(UI 회귀), sweep.py(전 프리셋 렌더/컨�
 h.py 는 저장소 기준 상대경로(src/index.html)로 페이지를 엶. 설치된 Playwright 와 브라우저 빌드가 안 맞으면 `CHROMIUM_PATH=/opt/pw-browsers/chromium-*/chrome-linux64/chrome` 처럼 크롬 실행파일 경로를 환경변수로 지정.
 필요 패키지: `pip install playwright pillow`. ui2.py 는 tests/jpg.jpg(래스터 샘플)가 필요한데 핸드오프에 포함되지 않았고, `PRESETS.length==103` 기대값은 현재 수치와 다를 수 있음.
 
+## 샘플 로고
+app.js SAMPLES: Spark, Tide, Arch, Link (직접 만든 SVG 4개). 주의: tests/qa.py 는 useSample(2) 로 QA 렌더하는데, 예전엔 Monogram 이었고 지금은 Arch — QA 를 다시 돌릴 때 기준이 달라짐.
+
 ## 색 이름 점검
 tests/colorname.py 가 생성 프리셋의 색 단어(Ruby, Cobalt…)를 실제 렌더 색과 비교(약 5분). 어긋난 198개는 presets_gen_names.js(GEN_RENAME: 후보번호→색 단어)로 교정, 여러 색이 섞인 75개는 'Prismatic'. 생성기/프리셋을 바꾸면 colorname.py 로 다시 측정해 이 표를 갱신.
 

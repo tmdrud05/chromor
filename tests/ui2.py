@@ -32,7 +32,7 @@ async def main():
         await pg.click('#tabs button:has-text("Vector")'); await pg.click('text=Show outline analysis'); await wait("!!source.vec"); ok('svg analyse',True)
         await pg.click('#views [data-v=result]')
         # samples
-        for i in range(6):
+        for i in range(await pg.evaluate('SAMPLES.length')):
             await pg.click('#sample'); await pg.click(f'#pop .opt >> nth={i}'); await pg.wait_for_function(f"source.name==SAMPLES[{i}][0].toLowerCase().replace(' ','-')&&dirty===false",timeout=120000)
         ok('samples',True)
         await pg.screenshot(path='u_samp.png')

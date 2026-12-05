@@ -36,7 +36,7 @@ async def main():
         await pg.evaluate("busy=false;nudge();busy=true"); u,e=await pg.evaluate(FR,[192]); m,s,w,kk=stats(u)
         if e!=0 or s<4 or w>.7 or kk>.995: bad.append(('nudge',j,e,round(m),round(s,1),round(w,2),round(kk,2)))
     # 4 samples
-    for si in range(6):
+    for si in range(await pg.evaluate('SAMPLES.length')):
       await pg.evaluate(f"busy=false;useSample({si},true)"); await pg.wait_for_timeout(2500)
       await pg.evaluate("pick(0,true)"); u,e=await pg.evaluate(FR,[192]); m,s,w,kk=stats(u)
       if e!=0 or s<6: bad.append(('sample',si,e,round(m),round(s,1)))
