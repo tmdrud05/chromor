@@ -6,7 +6,7 @@
 ```
 cd src && python3 build.py   # vector,engine,presets,presets_gen,presets_gen_ok,export,tools,app.js 를 shell.html의 /*ENGINE*/ 에 합쳐 index.html 생성
 ```
-결과물 index.html 한 파일이 최종 배포물(외부 의존: Google Fonts 링크뿐).
+결과물 index.html 한 파일이 최종 배포물(빌드 시 저장소 루트에도 복사됨 — GitHub Pages 용)(외부 의존: Google Fonts 링크뿐).
 배포는 claude.ai 아티팩트(slug 28ba0d18-7ebc-48a9-91d9-1134fcb7d394)였음. 새 환경에서는 index.html을 정적 호스팅하면 됨.
 
 ## 테스트 (tests/, playwright chromium + swiftshader)
