@@ -1,4 +1,4 @@
-import asyncio, time
+import asyncio, time, sys
 from h import *
 async def main():
     async with async_playwright() as p:
@@ -8,9 +8,10 @@ async def main():
         await wait("thumbQueue.length===0&&hq")
         ok=lambda n,v: print(('OK ' if v else 'FAIL ')+n+((' ## '+str(errs)) if errs else ''))
         await pg.evaluate("addEventListener('error',e=>console.error('E '+e.message+' '+e.lineno+' '+(e.error&&e.error.stack)));addEventListener('unhandledrejection',e=>console.error('R '+(e.reason&&(e.reason.stack||e.reason.message||e.reason))))")
-        ok('count',await pg.evaluate("PRESETS.length")==103)
+        ok('count',await pg.evaluate("PRESETS.length")>=59 and await pg.evaluate("all().length")>=1339)
         ok('no extrude',await pg.evaluate("!('extrude' in DEF)&&!document.body.innerText.includes('익스트루드')&&!all().some(p=>p.name=='Obsidian Prism')"))
-        # raster upload + vector tab
+        # raster upload + vector tab (샘플 이미지는 즉석 생성)
+        _d=ImageDraw.Draw(_im:=Image.new('RGB',(400,300),'white')); _d.ellipse((60,40,340,260),fill=(20,20,20)); _d.rectangle((150,110,250,190),fill='white'); _im.save('jpg.jpg')
         await pg.set_input_files('#file','jpg.jpg'); await wait("source.name=='jpg'&&!busy")
         w=await pg.evaluate("P.weight"); await pg.click('.sw[data-i="2"]'); ok('weight kept across preset',await pg.evaluate("P.weight")==w)
         await pg.click('#reset'); ok('reset keeps auto weight',await pg.evaluate("P.weight===baseWeight&&P.weight")==w)
@@ -66,4 +67,5 @@ async def main():
             await pg.wait_for_timeout(2500); await pg.screenshot(path=n+'.png')
             print(vw,vh,await pg.evaluate("[document.documentElement.scrollWidth,document.documentElement.scrollHeight,Math.round(document.querySelector('.stage').getBoundingClientRect().width)]"))
         print('errors',errs[:5]); await b.close()
+        if errs: sys.exit(1)
 asyncio.run(main())

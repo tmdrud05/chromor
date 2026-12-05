@@ -1,3 +1,4 @@
 __pycache__/
 tests/*.png
-tests/saved.svg
+tests/*.svg
+tests/jpg.jpg

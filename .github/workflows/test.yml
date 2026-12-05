@@ -1,0 +1,20 @@
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Build is up to date
+        run: |
+          cd src && python3 build.py && cd ..
+          git diff --exit-code -- index.html src/index.html || { echo "::error::빌드 결과가 커밋과 다름: cd src && python3 build.py 후 index.html 들을 커밋하세요"; exit 1; }
+      - name: Install test deps
+        run: pip install playwright pillow numpy && playwright install --with-deps chromium
+      - name: UI regression
+        working-directory: tests
+        run: python3 ui2.py | tee out.txt; ! grep -q '^FAIL' out.txt
